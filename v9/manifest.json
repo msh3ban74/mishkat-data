@@ -1,0 +1,98 @@
+{
+ "abudawud.json.gz": {
+  "bytes": 1069234,
+  "sha256": "7cbe03ae98c37750c8c4d742c9a6ab8fdfd8dc3277c54055f0188917c158873d"
+ },
+ "aladab_almufrad.json.gz": {
+  "bytes": 243657,
+  "sha256": "e12df9738611a4fdff118ceb80c8acba8ebc6cda5a5c8853621ed77e6074e8e6"
+ },
+ "bukhari.json.gz": {
+  "bytes": 1922993,
+  "sha256": "fd6e6c4f54eed2fcc01c91a7ce5935cfde8fe1911f4581aa77c4b3ba00ebe5af"
+ },
+ "bulugh_almaram.json.gz": {
+  "bytes": 284895,
+  "sha256": "797b74315497b13ae580580ff2a3a7c40fd5865a6549cb830c0ee797770d3775"
+ },
+ "darimi.json.gz": {
+  "bytes": 553461,
+  "sha256": "4cbee4b1b067eb18ef6896be7e250c71b452ef1bd7942a9361fba952e611b35e"
+ },
+ "ibnmajah.json.gz": {
+  "bytes": 786199,
+  "sha256": "ceb94332b5b42472c23435065b6ed775b4355e7d2353134d5d6a9ed758dc5553"
+ },
+ "malik.json.gz": {
+  "bytes": 423699,
+  "sha256": "4082ec36e14da6d3c739f4981b7084c8c7fe42e7ed0b63be58e04cd60bd0dc41"
+ },
+ "mishkat_almasabih.json.gz": {
+  "bytes": 760274,
+  "sha256": "b3f1c73fce13ae5d8a5f840c35c34cb126292d3f3299f3b00dfacceedb194b5b"
+ },
+ "muslim.json.gz": {
+  "bytes": 1464486,
+  "sha256": "eefe8ca8bb96290171fde4536cf9759eb11b76b481d4444febaeed660dc80e52"
+ },
+ "nasai.json.gz": {
+  "bytes": 1001575,
+  "sha256": "792989d29a3edacb47196b33f9ae15a75354faed9d99b8a8f46ea67be084c9af"
+ },
+ "shamail_muhammadiyah.json.gz": {
+  "bytes": 69209,
+  "sha256": "a0a9f6b9d810b95ea1fa6ba8f6a660797ad1caa73238b4af02a65f47b40e7773"
+ },
+ "sharh_abudawud.json.gz": {
+  "bytes": 3876101,
+  "sha256": "ceb419014172b458fe662614b78e16df5db6e955fb34f1061723b0a876a8bcd2"
+ },
+ "sharh_aladab_almufrad.json.gz": {
+  "bytes": 16576,
+  "sha256": "4e901d33053d411844a58714fcb580a497373f8f50a27e3b2fc06d671d9c365f"
+ },
+ "sharh_bukhari.json.gz": {
+  "bytes": 10081663,
+  "sha256": "bc352170d728fd6f6b594bb667a2b3d5a5f93c682d2f5fe83a470d8c00f95b91"
+ },
+ "sharh_bulugh_almaram.json.gz": {
+  "bytes": 1231554,
+  "sha256": "58fbdbff10c08a7737b19a31f2a00aed5e162e6be4e0e816ecf30663785a6b2f"
+ },
+ "sharh_darimi.json.gz": {
+  "bytes": 37109,
+  "sha256": "274b9858348faa037a3435fa0e05dcbb1adafc46f121a47fb88fe6ce90712f7c"
+ },
+ "sharh_ibnmajah.json.gz": {
+  "bytes": 882224,
+  "sha256": "9cd5352c12663313e6d6aadc5eef2a6e65d5999eb2baf2b20da5dec3f1f4aa75"
+ },
+ "sharh_malik.json.gz": {
+  "bytes": 2418701,
+  "sha256": "421724ba5fbd06c96c6d7c844d1f1c112a0674f872ab0a4370cf0c13a3dba825"
+ },
+ "sharh_mishkat_almasabih.json.gz": {
+  "bytes": 123127,
+  "sha256": "e09618eacb159bbf81eeeacb532b5a3dda23633c52f04c077aefb10b318a76c6"
+ },
+ "sharh_muslim.json.gz": {
+  "bytes": 2118648,
+  "sha256": "98d5b8b55d33010d55804e51760e6b227a70f60a4f9100c493825eefcc6de33a"
+ },
+ "sharh_nasai.json.gz": {
+  "bytes": 639685,
+  "sha256": "479ec1d08ef5ae62fc5d43d4fb5322f050f4f9063f090bd7340c54183f69654f"
+ },
+ "sharh_shamail_muhammadiyah.json.gz": {
+  "bytes": 9576,
+  "sha256": "3c7d1e8f65ce868db4997447496e043c8737002a57962fbca1d8a7e928da0d4b"
+ },
+ "sharh_tirmidhi.json.gz": {
+  "bytes": 3973090,
+  "sha256": "71607d1bf056e72a6374296322903340d1039d298bde2eaef1a20428f0878179"
+ },
+ "tirmidhi.json.gz": {
+  "bytes": 1142707,
+  "sha256": "15d79491e0eca3cab2585b13624f5254a3d430b960e34e590bdbacee8ad9cf07"
+ }
+}
