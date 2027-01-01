@@ -122,6 +122,11 @@ def build():
             if len(nm)<3 or re.match(r'^(النبي|رسول الله|غيره|غيرهم|قيل|هو |هي |وهو|الجماعة$|جماعة|آخرون|يقال)',nm): continue
             x=[q for q,a in bn.get(n,[]) if not a]
             o.append([nm,x[0] if len(x)==1 else -1])
+        c=collections.defaultdict(set)
+        for nm,j in o:
+            if j>=0: c[j].add(norm(nm))
+        for z in o:
+            if z[1]>=0 and len(c[z[1]])>1: z[1]=-1
         return o
     for i in sorted(idset):
         p=d.P[i]

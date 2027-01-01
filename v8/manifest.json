@@ -1,59 +1,59 @@
 {
  "abudawud.json.gz": {
-  "bytes": 1062727,
-  "sha256": "345f4146801531337073cae44c0acd148c41ef32c8d1f8f05fd9574517a91759"
+  "bytes": 1068901,
+  "sha256": "773b3c65c728cd497e3b045a25f7371c17c6703b5081226ea9b37aee6f44e134"
  },
  "aladab_almufrad.json.gz": {
-  "bytes": 242156,
-  "sha256": "da62f3a335844d9d8bf7cceb34a89dc633816df3fa0b53652dbd9ff6ac4632d8"
+  "bytes": 243604,
+  "sha256": "5932c98cb63032cba809fb66406a66b76d369728ad927ab88c0303638abb1dae"
  },
  "bukhari.json.gz": {
-  "bytes": 1849647,
-  "sha256": "6f0669bb145490a0162f87ea16f2c2b9e10d76106e04baa234564b343190f266"
+  "bytes": 1859555,
+  "sha256": "eacc2b67c984ebb9c459d61a2c80f2e2657f56561a6daf74de3f003aaec7d126"
  },
  "bulugh_almaram.json.gz": {
   "bytes": 284808,
   "sha256": "dc907f4c7412f5d2dbd74278fb6a990692ca5c644655edd1624d3af66d38f8f5"
  },
  "darimi.json.gz": {
-  "bytes": 550467,
-  "sha256": "69a3c4944a2ca5a038c6d49d0a4350df56501e99241c99f3df9f36785e96e860"
+  "bytes": 552299,
+  "sha256": "ccefe3a080d2dfc16f49d264a483539faec363c2a1060007ad0f5d28e9b9c654"
  },
  "ibnmajah.json.gz": {
-  "bytes": 768164,
-  "sha256": "ffb1d6255b35ee5476662f0e120125e227d507697b91effd9125130fda2be877"
+  "bytes": 784857,
+  "sha256": "c17f8a27fe2bff5538d4efbca3922c150f15507f96afc6fd1e8dccc222c2c581"
  },
  "malik.json.gz": {
-  "bytes": 404204,
-  "sha256": "917c440153a3e8caefcae0005dc231efd138f647c1e216de60ecbd6257968bef"
+  "bytes": 404369,
+  "sha256": "e455477942f8d69ff11957ce954b326f8d9b76dea598cd17b8bc9c240f88bf1f"
  },
  "mishkat_almasabih.json.gz": {
   "bytes": 758259,
   "sha256": "31a23cab22540de942282aef1be80e09d13c4d256bc8b837f98ba6b3a706f048"
  },
  "muslim.json.gz": {
-  "bytes": 1510545,
-  "sha256": "486ad4e8273afad987a55ee451eb38efe16165b88ce9615b9eb081378491a6d9"
+  "bytes": 1533146,
+  "sha256": "d0bd5d558b7af1e4b45d71bcf32ba05d58d64c11205d4da6583b7591cc75b6e8"
  },
  "nasai.json.gz": {
-  "bytes": 991858,
-  "sha256": "40a1d880066f9a916c08d96cc2098357eb7654da8792f529494b2c6821d058eb"
+  "bytes": 1001063,
+  "sha256": "c055e9ee8fadd96d98e5d0197336af363e90a1d3fe8dabf56990ff4f270ec141"
  },
  "shamail_muhammadiyah.json.gz": {
-  "bytes": 68605,
-  "sha256": "76be7fac64beea1019f9ea64c9e547bdf7c048ca2c7aa7d78af4798e123a26cf"
+  "bytes": 69258,
+  "sha256": "4343d1ceafedf699c2450a03b1bc5e004ec830e2c65b012e4d460bea3fa517b2"
  },
  "sharh_abudawud.json.gz": {
-  "bytes": 3875655,
-  "sha256": "f79ccbbc18c684ab00a9085a5361295d4562a2e628f8bbeb004302201038cee1"
+  "bytes": 3875537,
+  "sha256": "975a20a061af640b3329f9d2907a73c72c418858ec1d45bb79958faac4f596a3"
  },
  "sharh_aladab_almufrad.json.gz": {
   "bytes": 16576,
   "sha256": "bd5c96198f17d5d19e8806efc2b00a0be60149364a77a6339c63e6c65b87a34c"
  },
  "sharh_bukhari.json.gz": {
-  "bytes": 10013234,
-  "sha256": "f722f17411be6a6874e84d1996c027c3e7c43a0498738423add59b7a91d5a3e5"
+  "bytes": 10013018,
+  "sha256": "362a819e6aa8071e43c1867b813c0122589121e50b7ea6e7dcec4e29d75f8af1"
  },
  "sharh_bulugh_almaram.json.gz": {
   "bytes": 1232109,
@@ -64,8 +64,8 @@
   "sha256": "3e5e4da06ff375853e409a358efe36368dbadfa53f16f22070dd97c306a79510"
  },
  "sharh_ibnmajah.json.gz": {
-  "bytes": 879664,
-  "sha256": "c7db2ac38a4156d93a2f94d381bcbcf2092ff960cada72224da81a6bf9ef5206"
+  "bytes": 879652,
+  "sha256": "ce167d8e966bf37d869eba157ca9d4c83e283d2b0dca4a19ff72f550a4d30382"
  },
  "sharh_malik.json.gz": {
   "bytes": 2400539,
@@ -76,8 +76,8 @@
   "sha256": "ab8b03a8429dd93eeabb6027bed39c696e5ab34b540a952e4f428cb06fc927b5"
  },
  "sharh_muslim.json.gz": {
-  "bytes": 2114453,
-  "sha256": "d15d733740abfb3249b37fd46e98afef23ba92a314145a7129b5a7236f8f4ca0"
+  "bytes": 2114398,
+  "sha256": "d60dd431a47f7822dccb6e9b734f97cf9eb2d987789b7cf59a6c1d57e4c0d507"
  },
  "sharh_nasai.json.gz": {
   "bytes": 639414,
@@ -92,7 +92,7 @@
   "sha256": "6536318e55949c1ef2f13ade49cec6899d1864e04cad409b9aa9a7a426a6ed10"
  },
  "tirmidhi.json.gz": {
-  "bytes": 1106073,
-  "sha256": "7783306cbe869a3fe8a71cc11c315a7016689b8b99543936163d5e88fcb536fe"
+  "bytes": 1116563,
+  "sha256": "231493d110c5d244e1baaed8a3c9b967f7c3caab85181d182600c5a8b2c283c7"
  }
 }

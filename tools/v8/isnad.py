@@ -29,6 +29,11 @@ def setvocab(d):
     for q in d.Q: LAQV|={'ال'+x for x in q.laq}
 def strip_w(w):
     return w[1:] if w.startswith('و') and len(w)>3 else None
+def isali(ws,j,T):
+    nx=ws[j+1][0] if j+1<len(ws) else ''
+    if nx=='بن': return True
+    raw=DIA.sub('',T[ws[j][1]:ws[j][2]])
+    return raw.endswith('ي') and j>0 and (istr(ws[j-1][0]) and ws[j-1][0] not in('سمعت','سمع','قرات')) and (not nx or istr(nx) or nx in('قال','وهو','رضي','ح','يعني') or bool(re.search(r'[،:,]',T[ws[j][2]:ws[j+1][1]])))
 CM=('عبد','عبيد','هبه','ذي','ذو','ذا')
 def name_at(ws,i,T,allow_w=False):
     """try parse a name starting at word i. returns (elements text, startchar,endchar,next i, tokens) or None"""
@@ -54,6 +59,7 @@ def name_at(ws,i,T,allow_w=False):
         if len(w)<2 or (w in TR and w!='ثني'): return None
         if afterbin:
             if w in('النبي','رسول','الله','رجل','قال','قالت','حدثنا','عن'): return None
+        elif w=='علي' and isali(ws,j,T): return [w],j+1
         elif w in STOPNAME or w in CONN: return None
         return [w],j+1
     if w in RELW and not(w=='ابي' and i+1<n and ws[i+1][0] not in TR and ws[i+1][0] not in CONN and not ishon(ws,i+1)):
@@ -120,6 +126,52 @@ def skip(ws,i):
         if ws[i][0] in CONN: i+=1; continue
         break
     return i
+LAFZ=re.compile(r'^ل|^ال')
+def bridge(T,ws,i):
+    """«(واللفظ لزهير) قالا: حدثنا»، «قال يحيى: أخبرنا. وقال الآخران: حدثنا»، «- وقد كان كبر - عن»: index of the verb that carries the chain on"""
+    n=len(ws); k=i; last=None; steps=0
+    if k<n:
+        gap=T[ws[k-1][2]:ws[k][1]] if k else ''
+        m=re.search(r'[-–(]\s*$',gap)
+        if m and ws[k][0] not in('واللفظ','اللفظ','قال','وقال','ح','قالا','قالوا') and not istr(ws[k][0]):
+            e=re.compile(r'[-–)]').search(T,ws[k][2],ws[k][2]+60)
+            if e:
+                z=k
+                while z<n and ws[z][1]<e.end(): z+=1
+                if z<n and istr(ws[z][0]) and ws[z][0] in('عن','حدثنا','اخبرنا','حدثني','اخبرني','ثنا','نا','انا','انبانا'): return z
+    if k<n and k and re.match(r'^\s*[،,]\s*$',T[ws[k-1][2]:ws[k][1]]):
+        r=name_at(ws,k,T)     # «أبو خيثمة، زهير بن حرب حدثنا»: the same man named again
+        if r and r['toks'] and not r.get('rel') and r['nx']<n and istr(ws[r['nx']][0]): return r['nx']
+    while k<n and steps<9:
+        w=ws[k][0]; steps+=1
+        if w=='ح': return None
+        if istr(w) and w in('قرات',) and k+1<n and ws[k+1][0]=='علي': return k
+        if istr(w):
+            # a verb with nobody after it belongs to the remark itself
+            if k+1<n and (ws[k+1][0] in('وقال','قال','واللفظ') ): last=k; k+=1; continue
+            return k if w in('عن','حدثنا','اخبرنا','حدثني','اخبرني','ثنا','نا','انا','انبانا','سمعت') else None
+        if w in('قالا','قالوا','قال','جميعا','كلاهما','كلهم','وكلهم','جميعهم','ثلاثتهم','كلهم'): 
+            k+=1
+            if w=='قال':
+                r=name_at(ws,k,T)
+                if r and r['toks'] and r['nx']<n and istr(ws[r['nx']][0]) and ws[r['nx']][0] not in('سمعت','سمع'): k=r['nx']
+            continue
+        if w in('وقال','وقالا'):
+            k+=1
+            if k<n and ws[k][0] in('الاخران','الاخرون','الاخر','الباقون','الاخرين'): k+=1; continue
+            r=name_at(ws,k,T)
+            if r and r['toks']: k=r['nx']; continue
+            return None
+        if w in('واللفظ','اللفظ','ولفظ','وهذا','والسياق'):
+            k+=1
+            if k<n and ws[k][0] in('لفظ','حديث','سياق','له'): k+=1
+            if k<n and ws[k-1][0]=='له': continue
+            if k<n and ws[k][0].startswith('ل') and not ws[k][0].startswith('لا '): k+=1
+            elif k<n: k+=1
+            while k<n and (ws[k][0] in('بن','ابي','ابو','بكر','شيبه','المثني','بشار','حجر','حرب','ايوب','سعيد','يحيي','ابراهيم','اسحاق','زهير','قتيبه','كريب','رافع','حميد','ابي') or ws[k-1][0] in('بن','ابي','لابي','لابن')): k+=1
+            continue
+        return None
+    return None
 def istr(w):
     if w in TR: return True
     if w.startswith('و') and w[1:] in TR and w[1:] not in('عن','انا','نا'): return True
@@ -151,6 +203,7 @@ def parse(T,maxchains=14):
             j=i+1
             # double verbs 'سمعت ... يحدث عن'
             j0=j
+            if w in('قرات','وقرات') and j<n and ws[j][0]=='علي': j+=1
             while j<n and ws[j][0] in('ان','انه','انها','غير','لنا','لي','من','عن','به','بها','ايضا') : j+=1
             lev=[]
             r=name_at(ws,j,T)
@@ -161,7 +214,7 @@ def parse(T,maxchains=14):
                 if k<n:
                     wk=ws[k][0]
                     if wk=='و' and k+1<n: r=name_at(ws,k+1,T)
-                    elif wk.startswith('و') and len(wk)>2 and not istr(wk) and wk not in CONN and (wk[1:] in NAMEHEAD or wk[1:] in('ابو','ابي','عبد','عبيد','بن','ابا','ام')) and wk[1:] not in STOPNAME and wk[1:] not in CONN:
+                    elif wk.startswith('و') and len(wk)>2 and not istr(wk) and wk not in CONN and (wk[1:] in NAMEHEAD or wk[1:] in('ابو','ابي','عبد','عبيد','بن','ابا','ام')) and (wk[1:] not in STOPNAME or (wk[1:]=='علي' and k+1<n and ws[k+1][0]=='بن')) and wk[1:] not in CONN:
                         if not(wk in NAMEHEAD and wk[1:] not in('ابو','ابي','عبد','بن')): r=name_at(ws,k,T,allow_w=True)
                 if r is None: break
             if not lev:
@@ -203,6 +256,8 @@ def parse(T,maxchains=14):
                     cur.append([r]); i=r['nx']; k=skip(ws,i)
                     if k<n and istr(ws[k][0]): i=k; continue
                     if k<n and ws[k][0]=='ح': i=k; continue
+            b_=bridge(T,ws,i)
+            if b_ is not None and b_>i-1 and b_<n: i=b_; continue
             i=nextchain(T,ws,k,segs)
             if i is None: break
             cur=None; continue
