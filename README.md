@@ -23,3 +23,8 @@ The build tooling lives in tools/ (also mirrored in the app repository).
 Current app versions read `v8/` (see `v8/README.md`): printed order with chapters
 and sections, narrator links inside each isnad, commentary and word meanings.
 The files above are kept unchanged for older app versions.
+
+## v9
+
+App versions from 1.0.20 read `v9/` (see `v9/README.md`): the same books after a full
+word-by-word comparison with printed and independent copies. `v8/` stays unchanged for 1.0.18 and 1.0.19.
