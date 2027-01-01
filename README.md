@@ -17,3 +17,9 @@ digitizations and aligned hadith-by-hadith to the app's book numbering.
 
 Format: gzip-compressed JSON `{"source": "...", "entries": [{"num": <app idInBook>, "sharh": "..."}]}`.
 The build tooling lives in tools/ (also mirrored in the app repository).
+
+## v8
+
+Current app versions read `v8/` (see `v8/README.md`): printed order with chapters
+and sections, narrator links inside each isnad, commentary and word meanings.
+The files above are kept unchanged for older app versions.
